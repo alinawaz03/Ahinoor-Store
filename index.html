@@ -162,7 +162,7 @@
                     <!-- Cash Received & Return Change Box -->
                     <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 space-y-2">
                         <div class="flex justify-between items-center gap-2">
-                            <label for="pos-cash-received" class="text-xs font-bold text-amber-300">Cash Diya (Rs):</label>
+                            <label for="pos-cash-received" class="text-xs font-bold text-amber-300">Cash Received (Rs):</label>
                             <input type="number" id="pos-cash-received" min="0" oninput="updateReturnChange()" placeholder="e.g. 500" class="w-28 bg-slate-900 border border-amber-400/60 rounded-lg px-2.5 py-1 text-right text-sm font-bold text-white focus:outline-none focus:border-amber-400">
                         </div>
                         <div class="flex flex-wrap gap-1.5">
@@ -425,7 +425,7 @@
                 <p>Adjustment / Disc: <span id="rec-disc"></span></p>
                 <p class="font-bold text-sm">TOTAL: <span id="rec-total"></span></p>
                 <p id="rec-cash-row" class="text-[11px] text-slate-600 hidden">Cash Recieved: <span id="rec-cash"></span></p>
-                <p id="rec-change-row" class="text-xs font-bold hidden">Wapis Karne Hain: <span id="rec-change"></span></p>
+                <p id="rec-change-row" class="text-xs font-bold hidden">Cash Return: <span id="rec-change"></span></p>
             </div>
             <p class="text-center text-[11px] mt-3">Thank you for shopping at Ahinoor!</p>
             <div class="mt-4 flex gap-2 no-print">
@@ -751,7 +751,7 @@
             const outEl = document.getElementById('pos-return-change');
 
             if (cashInput.value === '') {
-                labelEl.innerText = 'Wapis Karne Hain:';
+                labelEl.innerText = 'Cash Return:';
                 labelEl.className = 'text-xs font-bold text-slate-300';
                 outEl.innerText = 'Rs. 0';
                 outEl.className = 'text-base font-black text-amber-300';
@@ -761,7 +761,7 @@
             const cash = Number(cashInput.value) || 0;
             if (cash >= grand) {
                 const diff = cash - grand;
-                labelEl.innerText = 'Wapis Karne Hain:';
+                labelEl.innerText = 'Cash Return:';
                 labelEl.className = 'text-xs font-bold text-emerald-300';
                 outEl.innerText = `Rs. ${diff.toLocaleString()}`;
                 outEl.className = 'text-base font-black text-emerald-400';
@@ -1104,7 +1104,7 @@
         function renderSaleRowHtml(s, showBranchBadge = true) {
             const custDisplay = s.customerPhone ? `${s.customerName || 'Walk-in Customer'} (${s.customerPhone})` : (s.customerName || 'Walk-in Customer');
             const changeBadge = (typeof s.changeReturned === 'number' && s.cashReceived > 0)
-                ? `<span class="text-[11px] text-slate-500 ml-2">Cash: Rs.${Number(s.cashReceived).toLocaleString()} • Wapis: <b>Rs.${Number(s.changeReturned).toLocaleString()}</b></span>`
+                ? `<span class="text-[11px] text-slate-500 ml-2">Cash: Rs.${Number(s.cashReceived).toLocaleString()} • Return: <b>Rs.${Number(s.changeReturned).toLocaleString()}</b></span>`
                 : '';
             return `
                 <div class="border rounded-xl p-3 bg-slate-50 flex flex-col sm:flex-row justify-between gap-3">
